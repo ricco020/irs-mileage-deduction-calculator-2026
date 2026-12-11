@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free 2026 Mileage Log Template (CSV): IRS rate applied per trip date</title>
+<meta name="description" content="Free mileage log template for 2026: type each trip (date, from, to, business purpose, miles) and download a CSV that applies the IRS rate of the trip date (72.5¢ to June 30, 76¢ from July 1, medical and charity rates too). Runs in your browser, nothing is uploaded.">
+<link rel="canonical" href="https://ricco020.github.io/irs-mileage-deduction-calculator-2026/mileage-log-template/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1a16;--paper:#f4efe3;--line:#d8cdb5;--road:#e3a21a;--asphalt:#2c2f33;--ok:#2f6b3f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;
+background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.025) 46px 47px)}
+header{background:var(--asphalt);color:#f4efe3;padding:42px 20px 56px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;left:0;right:0;bottom:22px;height:6px;
+background:repeating-linear-gradient(90deg,var(--road) 0 48px,transparent 48px 86px)}
+.wrap{max-width:980px;margin:0 auto}
+h1{font:800 clamp(30px,5vw,50px)/1.05 Fraunces,serif;margin:0 0 12px;letter-spacing:-.5px}
+header p{margin:0;max-width:680px;color:#d9d2c2}
+.odo{font-family:"JetBrains Mono",monospace}
+main{padding:26px 20px 60px}
+.card{background:#fffdf7;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin:0 0 28px;overflow-x:auto}
+h2{font:700 24px/1.2 Fraunces,serif;margin:0 0 14px}
+table.in{width:100%;border-collapse:collapse;min-width:760px}
+table.in th,table.in td{padding:6px 4px;border-bottom:1px dashed var(--line);text-align:left;vertical-align:middle}
+table.in th{font:600 12px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
+input,select{width:100%;font:600 15px "JetBrains Mono",monospace;padding:6px 7px;border:2px solid var(--ink);background:#fff;border-radius:0}
+input:focus,select:focus{outline:3px solid var(--road);outline-offset:1px}
+td.num{font:600 14px "JetBrains Mono",monospace;white-space:nowrap}
+button{font:600 15px "JetBrains Mono",monospace;padding:10px 16px;border:2px solid var(--ink);background:var(--road);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+button.x{background:#fff;padding:4px 9px;box-shadow:none}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.total{display:flex;flex-wrap:wrap;gap:22px;align-items:baseline;margin-top:18px;padding-top:14px;border-top:3px double var(--ink)}
+.big{font:800 40px/1 "JetBrains Mono",monospace;color:var(--ok)}
+.rate{font:13px "JetBrains Mono",monospace;color:#6a604f}
+.app{border-left:8px solid var(--road);background:#fff7e0;padding:16px 18px}
+.app a{color:var(--ink);font-weight:600}
+.note{color:#5d5547;font-size:15px}
+a{color:#7a4b00}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="rate"><a href="../" style="color:#e3a21a">2026 IRS mileage deduction calculator</a> · Mileage log template</p>
+<h1>Free 2026 mileage log: <span class="odo">CSV</span> with the right rate per trip</h1>
+<p>The IRS expects a log written at the time of each trip: date, destination, business purpose and miles. Type your trips below and download a spreadsheet. Each line gets the IRS rate in force on its date, so a June trip and a July trip are never priced the same.</p>
+</div></header>
+<main><div class="wrap">
+<section class="card">
+<h2>Your trips</h2>
+<table class="in"><thead><tr><th>Date</th><th>From</th><th>To</th><th>Business purpose</th><th>Category</th><th>Miles</th><th>Rate</th><th>Amount</th><th></th></tr></thead>
+<tbody id="rows"></tbody></table>
+<div class="bar"><button type="button" id="add">+ Add a trip</button><button type="button" id="dl">Download CSV</button></div>
+<div class="total" id="tot"></div>
+<p class="note">Rates from irs.gov (Standard mileage rates, checked 2026-09-13): business 72.5¢ per mile from January 1 to June 30, 2026 and 76¢ from July 1; medical 20.5¢ then 23.5¢; charity 14¢ all year. Personal trips are logged at 0. Dates outside 2026 get no official rate. Everything stays in your browser.</p>
+</section>
+
+<section class="card">
+<h2>What a mileage log must show</h2>
+<p><b>For each business trip:</b> the date, where you went, why (the business purpose) and the miles driven. IRS Publication 463 asks for records made at or near the time of the trip, not rebuilt at tax time.</p>
+<p><b>For the year:</b> total business miles and, if you use the actual expense method instead, total miles driven. The CSV ends with a total row so the figure for Schedule C or for your employer's expense claim is already summed.</p>
+<p><b>Why the rate column matters in 2026:</b> the business rate changed on July 1. A log that applies 76¢ to January trips overstates the deduction, one that applies 72.5¢ all year leaves money on the table. The <a href="../">deduction calculator</a> shows the gap on your own numbers.</p>
+<p class="note">This page builds a log from what you type. It is not tax advice.</p>
+</section>
+
+<section class="app">
+<strong>Logging trips on your phone instead?</strong> <a href="https://play.google.com/store/apps/details?id=com.play3rs.mileagetracker&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dmileage-log-template">Mileage Log for Android</a> records each trip by hand when you make it (date, miles, purpose, odometer, no GPS tracking) and applies the same IRS 2026 rates by date. The free version covers one vehicle with a report preview. Pro adds PDF and CSV reports with the rate and its source on every line, unlimited vehicles and an edit history.
+</section>
+</div></main>
+<script>
+// Port of RateEngine.resolve (lib/services/rate_engine.dart): personal = 0, otherwise the IRS 2026 rule covering the trip DATE and CATEGORY.
+const RULES=[
+ {p:'IRS 2026 H1',from:'2026-01-01',to:'2026-06-30',r:{business:0.725,medical:0.205,charity:0.14}},
+ {p:'IRS 2026 H2',from:'2026-07-01',to:'2026-12-31',r:{business:0.76,medical:0.235,charity:0.14}}];
+function resolve(date,cat){
+ if(cat==='personal')return {rate:0,rule:'Personal (not deductible)'};
+ for(const x of RULES){if(date>=x.from&&date<=x.to)return {rate:x.r[cat],rule:x.p+' '+cat};}
+ return {rate:null,rule:'No official 2026 rate for this date'};
+}
+const SRC='IRS Standard mileage rates (checked 2026-09-13) https://www.irs.gov/tax-professionals/standard-mileage-rates';
+function csvCell(v){v=String(v);return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function buildCsv(trips){
+ const rows=[['Mileage log'],['Tax region','US'],['Generated',new Date().toISOString().slice(0,16).replace('T',' ')],[],
+  ['Date','Category','From','To','Purpose','Distance','Unit','Rate','Rate rule','Rate source','Amount']];
+ let d=0,a=0;
+ for(const t of trips){const m=parseFloat(t.miles)||0,res=resolve(t.date,t.cat),amt=res.rate==null?0:m*res.rate;d+=m;a+=amt;
+  rows.push([t.date,t.cat,t.from,t.to,t.purpose,m.toFixed(1),'mi',res.rate==null?'':res.rate.toFixed(4)+' $/mi',res.rule,res.rate?SRC:'',amt.toFixed(2)]);}
+ rows.push(['Total','','','','',d.toFixed(1),'mi','','','',a.toFixed(2)]);
+ return {csv:'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')+'\r\n',miles:d,amount:a};
+}
+if(typeof module!=='undefined'){module.exports={resolve,buildCsv};}
+else{
+const $=id=>document.getElementById(id);
+const usd=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let trips=[
+ {date:'2026-06-29',from:'Office',to:'Client site, Dayton',purpose:'Quarterly review meeting',cat:'business',miles:'84'},
+ {date:'2026-07-02',from:'Office',to:'Supplier warehouse',purpose:'Pick up samples',cat:'business',miles:'38'},
+ {date:'2026-07-09',from:'Home',to:'Clinic',purpose:'Specialist appointment',cat:'medical',miles:'22'}];
+const CATS=['business','medical','charity','personal'];
+function draw(){
+ $('rows').innerHTML=trips.map((t,i)=>{const res=resolve(t.date,t.cat),m=parseFloat(t.miles)||0;
+  return `<tr><td><input type="date" data-i="${i}" data-k="date" value="${esc(t.date)}"></td>`+
+  ['from','to','purpose'].map(k=>`<td><input data-i="${i}" data-k="${k}" value="${esc(t[k])}"></td>`).join('')+
+  `<td><select data-i="${i}" data-k="cat">${CATS.map(c=>`<option${c===t.cat?' selected':''}>${c}</option>`).join('')}</select></td>`+
+  `<td><input type="number" min="0" step="0.1" data-i="${i}" data-k="miles" value="${esc(t.miles)}"></td>`+
+  `<td class="num" title="${esc(res.rule)}">${res.rate==null?'n/a':(res.rate*100).toFixed(1).replace(/\.0$/,'')+'¢'}</td>`+
+  `<td class="num">${res.rate==null?'n/a':usd(m*res.rate)}</td><td><button class="x" type="button" data-del="${i}" aria-label="Remove trip">×</button></td></tr>`;}).join('');
+ total();
+}
+function total(){const b=buildCsv(trips);$('tot').innerHTML=`<div><span class="rate">Trips</span><div class="big">${trips.length}</div></div><div><span class="rate">Miles</span><div class="big">${b.miles.toLocaleString('en-US')}</div></div><div><span class="rate">Deductible at IRS rates</span><div class="big">${usd(b.amount)}</div></div>`;}
+$('rows').addEventListener('input',e=>{const el=e.target,i=el.dataset.i;if(i==null)return;trips[i][el.dataset.k]=el.value;
+ if(el.dataset.k==='date'||el.dataset.k==='cat'||el.dataset.k==='miles'){const row=el.closest('tr'),res=resolve(trips[i].date,trips[i].cat),m=parseFloat(trips[i].miles)||0;
+  row.children[6].textContent=res.rate==null?'n/a':(res.rate*100).toFixed(1).replace(/\.0$/,'')+'¢';row.children[7].textContent=res.rate==null?'n/a':usd(m*res.rate);}
+ total();});
+$('rows').addEventListener('change',e=>{if(e.target.tagName==='SELECT'){trips[e.target.dataset.i].cat=e.target.value;draw();}});
+$('rows').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!=null){trips.splice(+d,1);draw();}});
+$('add').addEventListener('click',()=>{trips.push({date:new Date().toISOString().slice(0,10),from:'',to:'',purpose:'',cat:'business',miles:''});draw();});
+$('dl').addEventListener('click',()=>{const b=buildCsv(trips),u=URL.createObjectURL(new Blob([b.csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='mileage-log-2026.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);});
+draw();
+}
+</script>
+</body></html>
