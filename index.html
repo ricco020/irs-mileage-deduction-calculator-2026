@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 IRS Mileage Deduction Calculator (72.5¢ and 76¢ split rate)</title>
+<meta name="description" content="Free calculator for the 2026 IRS standard mileage deduction. Handles the July 1, 2026 rate change: business 72.5¢ then 76¢ per mile, medical 20.5¢ then 23.5¢, charity 14¢. Runs in your browser.">
+<link rel="canonical" href="https://ricco020.github.io/irs-mileage-deduction-calculator-2026/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1a16;--paper:#f4efe3;--line:#d8cdb5;--road:#e3a21a;--asphalt:#2c2f33;--ok:#2f6b3f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;
+background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.025) 46px 47px)}
+header{background:var(--asphalt);color:#f4efe3;padding:42px 20px 56px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;left:0;right:0;bottom:22px;height:6px;
+background:repeating-linear-gradient(90deg,var(--road) 0 48px,transparent 48px 86px)}
+.wrap{max-width:860px;margin:0 auto}
+h1{font:800 clamp(30px,5vw,50px)/1.05 Fraunces,serif;margin:0 0 12px;letter-spacing:-.5px}
+header p{margin:0;max-width:640px;color:#d9d2c2}
+.odo{font-family:"JetBrains Mono",monospace}
+main{padding:26px 20px 60px}
+.card{background:#fffdf7;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin:0 0 28px}
+h2{font:700 24px/1.2 Fraunces,serif;margin:0 0 14px}
+table.in{width:100%;border-collapse:collapse}
+table.in th,table.in td{padding:8px 6px;border-bottom:1px dashed var(--line);text-align:left;vertical-align:middle}
+table.in th{font:600 13px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
+input{width:100%;font:600 18px "JetBrains Mono",monospace;padding:8px 10px;border:2px solid var(--ink);background:#fff;border-radius:0}
+input:focus{outline:3px solid var(--road);outline-offset:1px}
+.rate{font:13px "JetBrains Mono",monospace;color:#6a604f}
+.total{display:flex;flex-wrap:wrap;gap:18px;align-items:baseline;margin-top:18px;padding-top:14px;border-top:3px double var(--ink)}
+.big{font:800 44px/1 "JetBrains Mono",monospace;color:var(--ok)}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+label{font:600 13px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.05em}
+.out{font:600 20px "JetBrains Mono",monospace;margin-top:10px}
+.app{border-left:8px solid var(--road);background:#fff7e0;padding:16px 18px}
+.app a{color:var(--ink);font-weight:600}
+small,.note{color:#5d5547;font-size:15px}
+a{color:#7a4b00}
+@media (max-width:600px){table.in th:nth-child(3),table.in td:nth-child(3){display:none}.big{font-size:34px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>2026 IRS mileage deduction calculator</h1>
+<p>The IRS raised the standard mileage rate on <strong>July 1, 2026</strong>. Trips from January to June use the old rate, trips from July to December the new one. Enter your miles for each half of the year and get the deduction for each category.</p>
+</div></header>
+<main><div class="wrap">
+
+<section class="card">
+<h2>Miles driven in 2026</h2>
+<table class="in">
+<tr><th>Category</th><th>Jan 1 to Jun 30</th><th>Jul 1 to Dec 31</th></tr>
+<tr><td>Business<br><span class="rate">72.5¢ then 76¢</span></td><td><input id="b1" inputmode="decimal" placeholder="0"></td><td><input id="b2" inputmode="decimal" placeholder="0"></td></tr>
+<tr><td>Medical<br><span class="rate">20.5¢ then 23.5¢</span></td><td><input id="m1" inputmode="decimal" placeholder="0"></td><td><input id="m2" inputmode="decimal" placeholder="0"></td></tr>
+<tr><td>Charity<br><span class="rate">14¢ all year</span></td><td><input id="c1" inputmode="decimal" placeholder="0"></td><td><input id="c2" inputmode="decimal" placeholder="0"></td></tr>
+</table>
+<div class="total"><span class="big" id="tot">$0.00</span><span id="detail" class="note">Business $0.00 · Medical $0.00 · Charity $0.00</span></div>
+<p class="note" id="gain"></p>
+</section>
+
+<section class="card">
+<h2>One trip: odometer to dollars</h2>
+<div class="mini">
+<div><label for="o1">Odometer start</label><input id="o1" inputmode="decimal" placeholder="45210"></div>
+<div><label for="o2">Odometer end</label><input id="o2" inputmode="decimal" placeholder="45268"></div>
+<div><label for="d">Trip date</label><input id="d" type="date" value="2026-07-15"></div>
+<div><label for="cat">Category</label><select id="cat" style="width:100%;font:600 16px 'JetBrains Mono',monospace;padding:9px;border:2px solid #1d1a16;background:#fff"><option value="b">Business</option><option value="m">Medical</option><option value="c">Charity</option></select></div>
+</div>
+<label style="display:block;margin-top:10px"><input id="rt" type="checkbox" style="width:auto"> Round trip (double the distance)</label>
+<div class="out" id="trip">Enter both odometer readings.</div>
+</section>
+
+<section class="app">
+<strong>Logging every trip by hand?</strong> The IRS expects a record made at or near the time of each trip: date, miles, destination and business purpose. <a href="https://play.google.com/store/apps/details?id=com.play3rs.mileagetracker&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dirs-2026-calculator">Mileage Log for Android</a> applies the same 2026 split rates by trip date, takes a distance or two odometer readings, has a round trip switch and business, medical, charity and personal categories, and exports your log to PDF or CSV. It does not track your location and needs no account.
+</section>
+
+<section class="card" style="margin-top:28px">
+<h2>How the 2026 rates work</h2>
+<p>The rate that applies is the one in force on the <em>date of the trip</em>, not the date you file. A business trip of 100 miles on June 30, 2026 is worth $72.50, the same trip on July 1, 2026 is worth $76.00. Personal miles are never deductible. Commuting between home and a regular workplace is personal mileage.</p>
+<p>Source: <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates" rel="noopener">IRS, Standard mileage rates</a>. Always check the IRS page before you file: this calculator is an estimate, not tax advice, and is not affiliated with the IRS.</p>
+</section>
+<p class="note">Made by Play3rs. Everything runs in your browser, nothing is sent anywhere.</p>
+</div></main>
+<script>
+const R={b:[.725,.76],m:[.205,.235],c:[.14,.14]};
+const v=id=>{const x=parseFloat((document.getElementById(id).value||"").replace(",","."));return isFinite(x)&&x>0?x:0};
+const $=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){const b=v("b1")*R.b[0]+v("b2")*R.b[1],m=v("m1")*R.m[0]+v("m2")*R.m[1],c=(v("c1")+v("c2"))*.14;
+document.getElementById("tot").textContent=$(b+m+c);
+document.getElementById("detail").textContent=`Business ${$(b)} · Medical ${$(m)} · Charity ${$(c)}`;
+const flat=v("b1")*R.b[0]+v("b2")*R.b[0]+v("m1")*R.m[0]+v("m2")*R.m[0];
+const d=b+m-flat;document.getElementById("gain").textContent=d>0?`Using the July rate increase adds ${$(d)} compared with applying the January rate to the whole year.`:"";
+let s=v("o2")-v("o1"),out;if(!v("o1")&&!v("o2"))out="Enter both odometer readings.";else if(s<=0)out="The end reading must be higher than the start reading.";
+else{if(document.getElementById("rt").checked)s*=2;const dt=document.getElementById("d").value,k=document.getElementById("cat").value;
+if(!dt.startsWith("2026-"))out=`${s.toFixed(1)} mi. Pick a 2026 date to apply the IRS rate.`;else{const r=R[k][dt<"2026-07-01"?0:1];out=`${s.toFixed(1)} mi × ${(r*100).toFixed(1)}¢ = ${$(s*r)}`}}
+document.getElementById("trip").textContent=out}
+document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",calc));calc();
+</script>
+</body>
+</html>
