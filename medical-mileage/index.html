@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medical Mileage Deduction 2026 Calculator: 20.5¢ then 23.5¢, with the 7.5% AGI floor</title>
+<meta name="description" content="Free 2026 medical mileage calculator: IRS medical rate 20.5¢ per mile to June 30 and 23.5¢ from July 1, plus parking and tolls, then the 7.5% of AGI floor that decides how much you can actually deduct on Schedule A. Runs in your browser.">
+<link rel="canonical" href="https://ricco020.github.io/irs-mileage-deduction-calculator-2026/medical-mileage/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1a16;--paper:#f4efe3;--line:#d8cdb5;--road:#e3a21a;--asphalt:#2c2f33;--ok:#2f6b3f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;
+background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.025) 46px 47px)}
+header{background:var(--asphalt);color:#f4efe3;padding:42px 20px 56px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;left:0;right:0;bottom:22px;height:6px;
+background:repeating-linear-gradient(90deg,var(--road) 0 48px,transparent 48px 86px)}
+.wrap{max-width:980px;margin:0 auto}
+h1{font:800 clamp(30px,5vw,50px)/1.05 Fraunces,serif;margin:0 0 12px;letter-spacing:-.5px}
+header p{margin:0;max-width:680px;color:#d9d2c2}
+.odo{font-family:"JetBrains Mono",monospace}
+main{padding:26px 20px 60px}
+.card{background:#fffdf7;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin:0 0 28px;overflow-x:auto}
+h2{font:700 24px/1.2 Fraunces,serif;margin:0 0 14px}
+table.in{width:100%;border-collapse:collapse;min-width:760px}
+table.in th,table.in td{padding:6px 4px;border-bottom:1px dashed var(--line);text-align:left;vertical-align:middle}
+table.in th{font:600 12px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
+input,select{width:100%;font:600 15px "JetBrains Mono",monospace;padding:6px 7px;border:2px solid var(--ink);background:#fff;border-radius:0}
+input:focus,select:focus{outline:3px solid var(--road);outline-offset:1px}
+td.num{font:600 14px "JetBrains Mono",monospace;white-space:nowrap}
+button{font:600 15px "JetBrains Mono",monospace;padding:10px 16px;border:2px solid var(--ink);background:var(--road);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+button.x{background:#fff;padding:4px 9px;box-shadow:none}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.total{display:flex;flex-wrap:wrap;gap:22px;align-items:baseline;margin-top:18px;padding-top:14px;border-top:3px double var(--ink)}
+.big{font:800 40px/1 "JetBrains Mono",monospace;color:var(--ok)}
+.rate{font:13px "JetBrains Mono",monospace;color:#6a604f}
+.app{border-left:8px solid var(--road);background:#fff7e0;padding:16px 18px}
+.app a{color:var(--ink);font-weight:600}
+.note{color:#5d5547;font-size:15px}
+a{color:#7a4b00}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+label{display:block;font:600 13px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.05em}
+.meter{height:18px;border:2px solid var(--ink);background:#fff;margin-top:10px;position:relative}
+.meter i{position:absolute;top:0;bottom:0;left:0;background:var(--road)}
+.meter b{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink)}
+</style>
+<body>
+<header><div class="wrap">
+<p class="rate"><a href="../" style="color:#e3a21a">2026 IRS mileage deduction calculator</a> · Medical mileage</p>
+<h1>Medical mileage 2026: <span class="odo">20.5¢ → 23.5¢</span>, and the 7.5% floor</h1>
+<p>Driving to doctors, the pharmacy or therapy counts as a medical expense. The IRS medical rate changed on July 1, 2026, and only the part of your total medical costs above 7.5% of your adjusted gross income (AGI) is deductible. This calculator does both steps.</p>
+</div></header>
+<main><div class="wrap">
+<section class="card">
+<h2>Your 2026 medical costs</h2>
+<div class="grid">
+<div><label for="h1">Medical miles, Jan 1 to Jun 30</label><input id="h1" type="number" min="0" step="0.1" value="120"></div>
+<div><label for="h2">Medical miles, Jul 1 to Dec 31</label><input id="h2" type="number" min="0" step="0.1" value="300"></div>
+<div><label for="pk">Parking and tolls for those trips ($)</label><input id="pk" type="number" min="0" step="0.01" value="45"></div>
+<div><label for="ot">Other unreimbursed medical costs ($)</label><input id="ot" type="number" min="0" step="0.01" value="6200"></div>
+<div><label for="agi">Your AGI ($)</label><input id="agi" type="number" min="0" step="1" value="80000"></div>
+</div>
+<div class="total" id="tot"></div>
+<div class="meter" aria-hidden="true"><i id="bar"></i><b id="flr"></b></div>
+<p class="note" id="msg"></p>
+<p class="note">Rates from irs.gov (Standard mileage rates, checked 2026-09-13): medical 20.5¢ per mile from January 1 to June 30, 2026 and 23.5¢ from July 1. Parking fees and tolls are added on top (IRS Publication 502). Enter only costs nobody reimbursed you for. Everything stays in your browser.</p>
+</section>
+
+<section class="card">
+<h2>How the medical mileage deduction works</h2>
+<p><b>1. Price the miles at the rate of their date.</b> In 2026 that is 20.5¢ per mile for trips through June 30 and 23.5¢ from July 1. Instead of the rate you may use actual gas and oil costs, but not depreciation or insurance.</p>
+<p><b>2. Add parking and tolls</b> paid for those trips. The miles to a hospital, a clinic, a pharmacy pickup for a prescription or a therapy session all count, a trip to the gym for general health does not.</p>
+<p><b>3. Add your other medical costs</b> (unreimbursed doctor bills, prescriptions, dental, glasses) and subtract 7.5% of your AGI. Only what is left can be deducted, on Schedule A, and only if you itemize instead of taking the standard deduction.</p>
+<p><b>Why log the miles anyway:</b> in the example above, the 420 miles plus parking add $140.10, which is exactly what lifts the total over the floor. Families with a long-term treatment often cross it on mileage alone. Keep a dated log: date, destination, medical purpose, miles. The <a href="../mileage-log-template/">free mileage log template</a> builds one with the right rate on every line.</p>
+<p class="note">This page computes from what you type. It is not tax advice.</p>
+</section>
+
+<section class="app">
+<strong>Logging medical trips on your phone?</strong> <a href="https://play.google.com/store/apps/details?id=com.play3rs.mileagetracker&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dmedical-mileage">Mileage Log for Android</a> records each trip by hand when you make it (date, miles, purpose, odometer, no GPS tracking), has business, medical, charity and personal categories, and applies the IRS 2026 rate of each trip date. The free version covers one vehicle with a report preview. Pro adds PDF and CSV reports with the rate and its source on every line, unlimited vehicles and an edit history. The 7.5% floor is not computed in the app, this page does it.
+</section>
+</div></main>
+<script>
+// Medical rates of RateEngine.rules (lib/services/rate_engine.dart), IRS 2026 H1 and H2.
+const MED={h1:0.205,h2:0.235},FLOOR=0.075;
+function calc(i){
+ const n=v=>Math.max(0,parseFloat(v)||0);
+ const miles=n(i.h1)*MED.h1+n(i.h2)*MED.h2,trans=miles+n(i.pk),total=trans+n(i.ot),floor=n(i.agi)*FLOOR;
+ const ded=Math.max(0,total-floor),r=x=>Math.round(x*100)/100;
+ return {miles:r(miles),trans:r(trans),total:r(total),floor:r(floor),ded:r(ded),fromMiles:r(Math.min(ded,trans))};
+}
+if(typeof module!=='undefined'){module.exports={calc};}
+else{
+const $=id=>document.getElementById(id),ids=['h1','h2','pk','ot','agi'];
+const usd=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function draw(){const i={};ids.forEach(k=>i[k]=$(k).value);const c=calc(i);
+ $('tot').innerHTML=`<div><span class="rate">Mileage at IRS rates</span><div class="big">${usd(c.miles)}</div></div><div><span class="rate">7.5% AGI floor</span><div class="big" style="color:var(--ink)">${usd(c.floor)}</div></div><div><span class="rate">Deductible on Schedule A</span><div class="big">${usd(c.ded)}</div></div>`;
+ const mx=Math.max(c.total,c.floor,1);$('bar').style.width=(100*c.total/mx)+'%';$('flr').style.left=(100*c.floor/mx)+'%';
+ $('msg').textContent=c.ded>0?`Total medical costs ${usd(c.total)} clear the floor by ${usd(c.ded)}. ${c.fromMiles>0?'Up to '+usd(c.fromMiles)+' of that comes from transportation.':''}`:`Total medical costs ${usd(c.total)} stay ${usd(c.floor-c.total)} under the floor: nothing deductible yet. Keep logging, the trips still count if more bills arrive this year.`;}
+ids.forEach(k=>$(k).addEventListener('input',draw));draw();
+}
+</script>
+</body></html>
