@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fahrtenbuch Vorlage 2026 kostenlos (CSV): Kilometerstand, Zweck, Betrag pro Fahrt</title>
+<meta name="description" content="Kostenlose Fahrtenbuch-Vorlage 2026: Datum, Kilometerstand Beginn und Ende, Ziel, Zweck pro Fahrt eintragen, Strecke und Betrag werden berechnet, CSV für Excel herunterladen. Läuft im Browser, nichts wird hochgeladen.">
+<link rel="canonical" href="https://ricco020.github.io/irs-mileage-deduction-calculator-2026/mileage-log-template/de/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/irs-mileage-deduction-calculator-2026/mileage-log-template/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/irs-mileage-deduction-calculator-2026/mileage-log-template/de/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/irs-mileage-deduction-calculator-2026/mileage-log-template/fr/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/irs-mileage-deduction-calculator-2026/mileage-log-template/es/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/irs-mileage-deduction-calculator-2026/mileage-log-template/it/">
+<link rel="alternate" hreflang="pt" href="https://ricco020.github.io/irs-mileage-deduction-calculator-2026/mileage-log-template/pt/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/irs-mileage-deduction-calculator-2026/mileage-log-template/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1a16;--paper:#f4efe3;--line:#d8cdb5;--road:#e3a21a;--asphalt:#2c2f33;--ok:#2f6b3f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;
+background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.025) 46px 47px)}
+header{background:var(--asphalt);color:#f4efe3;padding:42px 20px 56px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;left:0;right:0;bottom:22px;height:6px;
+background:repeating-linear-gradient(90deg,var(--road) 0 48px,transparent 48px 86px)}
+.wrap{max-width:980px;margin:0 auto}
+h1{font:800 clamp(30px,5vw,50px)/1.05 Fraunces,serif;margin:0 0 12px;letter-spacing:-.5px}
+header p{margin:0;max-width:680px;color:#d9d2c2}
+.odo{font-family:"JetBrains Mono",monospace}
+main{padding:26px 20px 60px}
+.card{background:#fffdf7;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:22px;margin:0 0 28px;overflow-x:auto}
+h2{font:700 24px/1.2 Fraunces,serif;margin:0 0 14px}
+table.in{width:100%;border-collapse:collapse;min-width:760px}
+table.in th,table.in td{padding:6px 4px;border-bottom:1px dashed var(--line);text-align:left;vertical-align:middle}
+table.in th{font:600 12px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
+input,select{width:100%;font:600 15px "JetBrains Mono",monospace;padding:6px 7px;border:2px solid var(--ink);background:#fff;border-radius:0}
+input:focus,select:focus{outline:3px solid var(--road);outline-offset:1px}
+td.num{font:600 14px "JetBrains Mono",monospace;white-space:nowrap}
+button{font:600 15px "JetBrains Mono",monospace;padding:10px 16px;border:2px solid var(--ink);background:var(--road);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+button.x{background:#fff;padding:4px 9px;box-shadow:none}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.total{display:flex;flex-wrap:wrap;gap:22px;align-items:baseline;margin-top:18px;padding-top:14px;border-top:3px double var(--ink)}
+.big{font:800 40px/1 "JetBrains Mono",monospace;color:var(--ok)}
+.rate{font:13px "JetBrains Mono",monospace;color:#6a604f}
+.app{border-left:8px solid var(--road);background:#fff7e0;padding:16px 18px}
+.app a{color:var(--ink);font-weight:600}
+.note{color:#5d5547;font-size:15px}
+a{color:#7a4b00}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="rate"><a href="https://ricco020.github.io/irs-mileage-deduction-calculator-2026/mileage-log-template/" style="color:#e3a21a">English</a> · <b>Deutsch</b> · <a href="https://ricco020.github.io/irs-mileage-deduction-calculator-2026/mileage-log-template/fr/" style="color:#e3a21a">Français</a> · <a href="https://ricco020.github.io/irs-mileage-deduction-calculator-2026/mileage-log-template/es/" style="color:#e3a21a">Español</a> · <a href="https://ricco020.github.io/irs-mileage-deduction-calculator-2026/mileage-log-template/it/" style="color:#e3a21a">Italiano</a> · <a href="https://ricco020.github.io/irs-mileage-deduction-calculator-2026/mileage-log-template/pt/" style="color:#e3a21a">Português</a></p>
+<h1>Fahrtenbuch-Vorlage 2026: <span class="odo">CSV</span> mit Kilometerstand und Betrag</h1>
+<p>Tragen Sie jede Fahrt ein: Datum, Kilometerstand zu Beginn und am Ende, Ziel und Zweck. Die Strecke ergibt sich aus dem Kilometerstand, der Betrag aus Ihrem Satz pro Kilometer. Am Ende laden Sie eine CSV-Datei herunter, die sich in Excel oder LibreOffice öffnet.</p>
+</div></header>
+<main><div class="wrap">
+<section class="card">
+<h2>Ihre Fahrten</h2>
+<p><label class="rate" for="rate">Satz pro km (0,30 € = Dienstreise-Pauschale)</label><br><input id="rate" type="text" inputmode="decimal" value="0,30" style="max-width:160px"> EUR/km</p>
+<table class="in"><thead><tr><th>Datum</th><th>Kategorie</th><th>Von</th><th>Nach</th><th>Zweck</th><th>Kilometerstand Start</th><th>Kilometerstand Ende</th><th>Strecke</th><th>Betrag</th><th></th></tr></thead>
+<tbody id="rows"></tbody></table>
+<div class="bar"><button type="button" id="add">+ Fahrt hinzufügen</button><button type="button" id="dl">CSV herunterladen</button></div>
+<div class="total" id="tot"></div>
+<p class="note">Der Satz von 0,30 € pro Kilometer ist die Pauschale für beruflich veranlasste Fahrten mit dem eigenen Pkw (§ 9 Abs. 1 Satz 3 Nr. 4a EStG). Für den Arbeitsweg gilt stattdessen die Entfernungspauschale, sie wird nicht pro Fahrt im Fahrtenbuch berechnet. Private Fahrten werden mit 0 geführt. Alles bleibt in Ihrem Browser.</p>
+</section>
+<section class="card">
+<h2>Was ein Fahrtenbuch für das Finanzamt enthalten muss</h2>
+<p><b>Für jede dienstliche Fahrt:</b> Datum, Kilometerstand zu Beginn und am Ende, Reiseziel, Reisezweck und aufgesuchte Geschäftspartner. Umwege sind anzugeben. Für Privatfahrten genügt die Kilometerangabe.</p><p><b>Zeitnah und lückenlos:</b> Das Fahrtenbuch muss fortlaufend und zeitnah geführt werden. Nachträglich erstellte oder änderbare Aufzeichnungen erkennt das Finanzamt nicht an. Diese Seite erzeugt eine Arbeitsliste, sie ersetzt kein manipulationssicheres Fahrtenbuch.</p><p><b>Warum der Kilometerstand:</b> Die Strecke jeder Fahrt ergibt sich aus Ende minus Beginn, so passen die Einträge lückenlos zum Tacho. Liegt der Endstand nicht über dem Anfangsstand, rechnet die Seite nicht und zeigt einen Fehler.</p>
+<p class="note">Diese Seite erstellt eine Liste aus Ihren Eingaben. Keine Steuerberatung.</p>
+</section>
+<section class="app">
+<strong>Fahrtenbuch lieber auf dem Handy?</strong> <a href="https://play.google.com/store/apps/details?id=com.play3rs.mileagetracker&amp;hl=de&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dmileage-log-template-de">Mileage Log (Android)</a> erfasst jede Fahrt von Hand, wenn Sie sie machen (Datum, Kilometerstand, Zweck, kein GPS-Tracking), mit Ihrem eigenen Satz pro Kilometer. Die kostenlose Version umfasst ein Fahrzeug mit Berichtsvorschau. Pro fügt PDF- und CSV-Berichte, unbegrenzte Fahrzeuge und einen Änderungsverlauf hinzu.
+</section>
+</div></main>
+<script>
+const D={"L": {"title": "Fahrtenbuch", "generated": "Erstellt am", "date": "Datum", "category": "Kategorie", "from": "Von", "to": "Nach", "purpose": "Zweck", "odoStart": "Kilometerstand Start", "odoEnd": "Kilometerstand Ende", "distance": "Strecke", "unit": "Einheit", "rate": "Satz", "amount": "Betrag", "total": "Gesamt"}, "C": {"business": "Geschäftlich", "personal": "Privat", "medical": "Medizinisch", "charity": "Ehrenamt"}, "loc": "de-DE", "cur": "EUR", "err": "Endstand muss größer als der Anfangsstand sein", "file": "fahrtenbuch-2026.csv", "ex": [["2026-12-01", "business", "Büro", "Kunde, Stuttgart", "Projektbesprechung", "45210", "45298", ""], ["2026-12-02", "personal", "Wohnung", "Supermarkt", "", "45298", "45310", ""], ["2026-12-03", "business", "Büro", "Lieferant, Esslingen", "Muster abholen", "45310", "45352", ""]], "T": {"ntrips": "Fahrten", "dist": "Kilometer", "amt": "Betrag"}};
+function dist(t){const s=parseFloat(t.os),e=parseFloat(t.oe);
+ if(t.os!==''&&t.oe!==''&&!isNaN(s)&&!isNaN(e)){if(e<=s)return {d:null,err:true};return {d:Math.round((e-s)*10)/10,err:false};}
+ const k=parseFloat(t.km);return {d:isNaN(k)?0:k,err:false};}
+function rateOf(t,r){return t.cat==='personal'?0:r;}
+function csvCell(v){v=String(v);return /[";\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function num(v,n){return v.toFixed(n).replace('.',',');}
+function buildCsv(trips,r){
+ const L=D.L,rows=[[L.title],[L.generated,new Date().toISOString().slice(0,16).replace('T',' ')],[],
+  [L.date,L.category,L.from,L.to,L.purpose,L.odoStart,L.odoEnd,L.distance,L.unit,L.rate,L.amount]];
+ let tk=0,ta=0;
+ for(const t of trips){const x=dist(t),k=x.d||0,rr=rateOf(t,r),a=Math.round(k*rr*100)/100;tk+=k;ta+=a;
+  rows.push([t.date,D.C[t.cat],t.from,t.to,t.purpose,t.os,t.oe,num(k,1),'km',num(rr,2)+' '+D.cur+'/km',num(a,2)]);}
+ rows.push([L.total,'','','','','','',num(tk,1),'km','',num(ta,2)]);
+ return {csv:'﻿'+rows.map(x=>x.map(csvCell).join(';')).join('\r\n')+'\r\n',km:tk,amount:ta};
+}
+if(typeof module!=='undefined'){module.exports={dist,buildCsv,D};}
+else{
+const $=id=>document.getElementById(id);
+const money=v=>v.toLocaleString(D.loc,{style:'currency',currency:D.cur});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let trips=D.ex.map(e=>({date:e[0],cat:e[1],from:e[2],to:e[3],purpose:e[4],os:e[5],oe:e[6],km:e[7]}));
+const CATS=['business','personal','medical','charity'];
+const rate=()=>{const v=parseFloat(String($('rate').value).replace(',','.'));return isNaN(v)?0:v;};
+function cells(t){const x=dist(t),rr=rateOf(t,rate());return x.err?[D.err,'']:[x.d.toLocaleString(D.loc)+' km',money(Math.round(x.d*rr*100)/100)];}
+function draw(){
+ $('rows').innerHTML=trips.map((t,i)=>{const c=cells(t);
+  return `<tr><td><input type="date" data-i="${i}" data-k="date" value="${esc(t.date)}"></td>`+
+  `<td><select data-i="${i}" data-k="cat">${CATS.map(k=>`<option value="${k}"${k===t.cat?' selected':''}>${esc(D.C[k])}</option>`).join('')}</select></td>`+
+  ['from','to','purpose'].map(k=>`<td><input data-i="${i}" data-k="${k}" value="${esc(t[k])}"></td>`).join('')+
+  ['os','oe'].map(k=>`<td><input type="number" min="0" step="1" data-i="${i}" data-k="${k}" value="${esc(t[k])}"></td>`).join('')+
+  `<td class="num">${esc(c[0])}</td><td class="num">${esc(c[1])}</td><td><button class="x" type="button" data-del="${i}" aria-label="x">×</button></td></tr>`;}).join('');
+ total();}
+function total(){const b=buildCsv(trips,rate());$('tot').innerHTML=`<div><span class="rate">${D.T.ntrips}</span><div class="big">${trips.length}</div></div><div><span class="rate">${D.T.dist}</span><div class="big">${b.km.toLocaleString(D.loc)}</div></div><div><span class="rate">${D.T.amt}</span><div class="big">${money(b.amount)}</div></div>`;}
+$('rows').addEventListener('input',e=>{const el=e.target,i=el.dataset.i;if(i==null)return;trips[i][el.dataset.k]=el.value;
+ const row=el.closest('tr'),c=cells(trips[i]);row.children[7].textContent=c[0];row.children[8].textContent=c[1];total();});
+$('rows').addEventListener('change',e=>{if(e.target.tagName==='SELECT'){trips[e.target.dataset.i].cat=e.target.value;draw();}});
+$('rows').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!=null){trips.splice(+d,1);draw();}});
+$('rate').addEventListener('input',draw);
+$('add').addEventListener('click',()=>{const last=trips.length?trips[trips.length-1].oe:'';trips.push({date:new Date().toISOString().slice(0,10),cat:'business',from:'',to:'',purpose:'',os:last,oe:'',km:''});draw();});
+$('dl').addEventListener('click',()=>{const b=buildCsv(trips,rate()),u=URL.createObjectURL(new Blob([b.csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=D.file;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);});
+draw();}
+</script>
+</body></html>
